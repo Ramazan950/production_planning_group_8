@@ -1254,7 +1254,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "0b5b89d63815c111f64d1978b707cc27"
+      "checksum": "674fa09ff55e58de72cf71e8363cb472"
     },
     "R/learning_curve.R": {
       "checksum": "9b20a6e9c563a628f70a59d1d89a1f05"
@@ -1270,6 +1270,15 @@
     },
     "R/aggregate_planning.R": {
       "checksum": "1701bc4b0d532b5e432e2b361b748278"
+    },
+    "R/input_grid.R": {
+      "checksum": "ef2f3bbca21d7cccd477993b49ca0540"
+    },
+    "R/facility_layout.R": {
+      "checksum": "1b01e1b69970b570a9b263efc55d13b4"
+    },
+    "R/facility_location.R": {
+      "checksum": "d652f6769c783131df5150db78d64e1a"
     }
   },
   "users": null

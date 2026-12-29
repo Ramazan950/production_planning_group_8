@@ -14,6 +14,16 @@ ui <- navbarPage("Production Planning",
                             tabPanel("Linear Programming", aggregate_planning_ui("aggregate", "lp")),
                             tabPanel("Transportation Method", aggregate_planning_ui("aggregate", "transport")),
                             tabPanel("Disaggregation", aggregate_planning_ui("aggregate", "disaggregation"))
+                 ),
+                 navbarMenu("Facility Layout",
+                            tabPanel("From-To Chart", facility_layout_ui("layout", "fromto")),
+                            tabPanel("Assignment Model", facility_layout_ui("layout", "assignment")),
+                            tabPanel("Pairwise Exchange (CRAFT)", facility_layout_ui("layout", "exchange"))
+                 ),
+                 navbarMenu("Facility Location",
+                            tabPanel("Factor Rating and Break-Even", facility_location_ui("location", "rating")),
+                            tabPanel("Load-Distance and Centre of Gravity", facility_location_ui("location", "load")),
+                            tabPanel("Single New Facility", facility_location_ui("location", "single"))
                  )
 )
 
@@ -28,6 +38,9 @@ server <- function(input, output, session) {
   forecasting_server("fc_boxjenkins", "boxjenkins", forecast_data)
 
   aggregate_planning_server("aggregate")
+
+  facility_layout_server("layout")
+  facility_location_server("location")
 }
 
 shinyApp(ui, server)
