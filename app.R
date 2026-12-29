@@ -24,6 +24,13 @@ ui <- navbarPage("Production Planning",
                             tabPanel("Factor Rating and Break-Even", facility_location_ui("location", "rating")),
                             tabPanel("Load-Distance and Centre of Gravity", facility_location_ui("location", "load")),
                             tabPanel("Single New Facility", facility_location_ui("location", "single"))
+                 ),
+                 navbarMenu("Inventory Planning",
+                            tabPanel("ABC Analysis", inventory_planning_ui("inventory", "abc")),
+                            tabPanel("EOQ and Reorder Point", inventory_planning_ui("inventory", "eoq")),
+                            tabPanel("Production Lot Size (EPQ)", inventory_planning_ui("inventory", "epq")),
+                            tabPanel("Quantity Discount", inventory_planning_ui("inventory", "discount")),
+                            tabPanel("Single Period (Newsvendor)", inventory_planning_ui("inventory", "newsvendor"))
                  )
 )
 
@@ -41,6 +48,8 @@ server <- function(input, output, session) {
 
   facility_layout_server("layout")
   facility_location_server("location")
+
+  inventory_planning_server("inventory")
 }
 
 shinyApp(ui, server)
