@@ -11,6 +11,7 @@
 # cols  : reactive with the column names, or NULL for fixed columns
 # text  : TRUE if the cells may hold text (e.g. M for "not allowed")
 # diagonal : FALSE hides the diagonal of a square table (its value is 0)
+# row_label: name given to new rows
 # on_names : function(rows, cols) called when a file with names is loaded
 # =====================================================================
 
@@ -42,7 +43,7 @@ input_grid_ui <- function(id, label = "Upload an Excel or csv file (optional)") 
 
 input_grid_server <- function(id, start, rows = NULL, cols = NULL, corner = "",
                               text = FALSE, diagonal = TRUE, fill = 0,
-                              max_rows = 30, on_names = NULL) {
+                              max_rows = 30, on_names = NULL, row_label = "Point") {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
     own_names <- is.null(rows)
@@ -77,7 +78,7 @@ input_grid_server <- function(id, start, rows = NULL, cols = NULL, corner = "",
       v <- st$v
       if (ncol(v) < length(nc)) v <- cbind(v, matrix(fill, nrow(v), length(nc) - ncol(v)))
       if (nrow(v) < nr) {
-        if (own_names) st$names <- c(st$names, paste("Point", seq_len(nr)))[seq_len(nr)]
+        if (own_names) st$names <- c(st$names, paste(row_label, seq_len(nr)))[seq_len(nr)]
         v <- rbind(v, matrix(fill, nr - nrow(v), ncol(v)))
       }
       st$v <- v
@@ -111,10 +112,12 @@ input_grid_server <- function(id, start, rows = NULL, cols = NULL, corner = "",
       x <- tryCatch(fc_read_file(input$file$datapath, input$file$name), error = function(e) NULL)
       fail <- function(msg) showNotification(msg, type = "error", duration = 10)
       if (is.null(x) || nrow(x) < 1) return(fail("The file could not be read."))
-      has_names <- own_names || !is.numeric(x[[1]])
-      rn <- if (has_names) as.character(x[[1]]) else names(x)
+      # A table with fixed columns may come without a name column
+      no_names <- own_names && is.numeric(x[[1]]) && ncol(x) == length(fixed_cols)
+      has_names <- !no_names && (own_names || !is.numeric(x[[1]]))
+      rn <- if (has_names) as.character(x[[1]]) else if (no_names) paste(row_label, seq_len(nrow(x))) else names(x)
       if (has_names) x <- x[-1]
-      if (!has_names && nrow(x) != ncol(x)) return(fail("The first column must hold the names."))
+      if (!has_names && !no_names && nrow(x) != ncol(x)) return(fail("The first column must hold the names."))
       if (ncol(x) < 1 || nrow(x) < 2) return(fail("The table in the file is too small."))
       if (nrow(x) > max_rows) return(fail(paste("At most", max_rows, "rows can be used.")))
       if (is.null(cols) && ncol(x) < length(fixed_cols))
