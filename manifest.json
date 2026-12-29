@@ -1254,7 +1254,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "57005773618261a1a88f70ea86fbebfc"
+      "checksum": "2abec8ded2d6a99345d1e3940c7181a9"
     },
     "R/learning_curve.R": {
       "checksum": "9b20a6e9c563a628f70a59d1d89a1f05"
@@ -1264,6 +1264,9 @@
     },
     "README.md": {
       "checksum": "b080e1275a9fc5c9523dcc678507e8ef"
+    },
+    "R/forecasting.R": {
+      "checksum": "2545463ddb24efaea1a3855ea8cf8701"
     }
   },
   "users": null
